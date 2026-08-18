@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Heidi Leboeuf — Portfolio</title>
+	<link rel="stylesheet" href="index.css" />
+</head>
+<body>
+	<header>
+		<div class="container nav">
+			<div class="brand">
+				<h1>HEIDI LEBOEUF</h1>
+				<p>3D | SOUND | COMPOSITION | JEU VIDÉO</p>
+			</div>
+			<nav>
+				<ul>
+					<li><a href="#about">À PROPOS</a></li>
+					<li><a href="#experiences">EXPÉRIENCES</a></li>
+					<li><a href="#projects">PROJETS</a></li>
+				</ul>
+			</nav>
+			<a class="cta" href="#contact">ME CONTACTER</a>
+		</div>
+	</header>
+
+	<!-- HERO SECTION -->
+	<section class="hero-section">
+		<div class="container hero">
+			<span class="hero-label">PORTFOLIO — 2026</span>
+			<h2>Sculpting worlds from light & resonance.</h2>
+			<p>
+				Une artiste autodidacte et polyvalente, explorant la frontière entre la 3D,
+				l'audio et le développement de jeux vidéos.
+			</p>
+			<a href="#projects" class="hero-cta">
+				<span>EXPLORER LE TRAVAIL</span>
+				<span class="arrow">↓</span>
+			</a>
+		</div>
+	</section>
+
+	<!-- ABOUT SECTION -->
+	<section id="about" class="about-section">
+		<div class="container">
+			<span class="section-label">À PROPOS</span>
+			<h2>Je façonne des atmosphères où le visuel et le sonore ne font qu'un.</h2>
+			
+			<div class="about-content">
+				<div class="about-left">
+					<p>
+						Basée dans le Sud-Ouest, je conçois des mondes combinant des rendus 3D, 
+						des compositions originales et du design sonore.
+					</p>
+					<p>
+						Chacun de mes projets est réalisé avec passion et précision.
+					</p>
+				</div>
+				<div class="about-right">
+					<p class="section-label" style="margin-bottom: 32px;">PARCOURS</p>
+					<div class="stats-grid">
+						<article class="stat-card">
+							<div class="stat-number">3</div>
+							<p>JEUX VIDÉOS RÉALISÉS OU EN COURS DE RÉALISATION</p>
+						</article>
+						<article class="stat-card">
+							<div class="stat-number">50+</div>
+							<p>COMPOSITIONS</p>
+						</article>
+						<article class="stat-card">
+							<div class="stat-number">4</div>
+							<p>PRIX</p>
+						</article>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- EXPERIENCES SECTION -->
+	<section id="experiences" class="experiences-section">
+		<div class="container">
+			<span class="section-label">SÉLECTION</span>
+			<h2>Projets</h2>
+			<p class="experiences-desc">
+				J'ai conçu du sound design à l'image, que ce soit en enregistrant, en mixant et en utilisant des
+				synthétiseurs. Je réalise des jeux vidéos de tout genre, multijoueurs, didacticiels, 3D et 2D sur
+				plusieurs thèmes différents, ainsi que pour mes musiques, j'explore plusieurs dizaines de styles
+				pour m'améliorer et découvrir différentes manières de mixer.
+			</p>
+
+			<div class="chips">
+				<button class="chip active" data-filter="3d">3D</button>
+				<button class="chip" data-filter="music">COMPOSITIONS MUSICALES</button>
+				<button class="chip" data-filter="sound">SOUND DESIGN</button>
+			</div>
+
+			<!-- GLOBAL AUDIO PLAYER -->
+			<div class="global-player">
+				<div class="player-info">
+					<div class="player-title">Sélectionnez une musique ou un son</div>
+					<div class="player-description"></div>
+				</div>
+				<audio id="globalAudio" controls>
+					<source src="" type="audio/mpeg">
+				</audio>
+			</div>
+
+			<div class="projects-gallery">
+				<!-- Cartes chargées dynamiquement depuis l'API -->
+			</div>
+		</div>
+	</section>
+
+	<!-- CONTACT SECTION -->
+	<footer id="contact" class="footer-contact">
+		<div class="container">
+			<div class="contact-grid">
+				<div class="left">
+					<h4>CONTACT</h4>
+					<p>Si mon profil vous intéresse, je suis heureuse d'échanger<br />sur de futures collaborations.</p>
+					<div class="infos">
+						heidileboeuf@gmail.com<br />
+						06 44 09 59 11
+					</div>
+				</div>
+				<div class="right">
+					<h5>Parlons</h5>
+					<span class="project">Démarrer un projet ↗</span>
+					<div class="mail">
+						<input type="email" placeholder="Votre email" class="email-input">
+						<button class="send-btn">ENVOYER →</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="credits">
+				<span>© 2026 HEIDI LEBOEUF — 3D | SOUND | COMPOSITION | JEU VIDÉO</span>
+			</div>
+		</div>
+	</footer>
+
+	<script src="script.js"></script>
+</body>
+</html>
