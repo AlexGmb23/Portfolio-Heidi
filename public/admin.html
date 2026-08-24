@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Admin — Portfolio Heidi</title>
+	<link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+	<div class="admin-container" id="adminContainer">
+		<!-- Login Screen -->
+		<div id="loginScreen" class="screen active">
+			<div class="form-wrapper">
+				<h1>HEIDI LEBOEUF — ADMIN</h1>
+				<p>Accès réservé au propriétaire du site</p>
+				
+				<form id="loginForm">
+					<div class="form-group">
+						<label>Nom d'utilisateur</label>
+						<input type="text" id="username" required>
+					</div>
+					<div class="form-group">
+						<label>Mot de passe</label>
+						<input type="password" id="password" required>
+					</div>
+					<button type="submit" class="btn-submit">SE CONNECTER</button>
+					<p class="toggle-auth">Pas de compte? <a href="#" onclick="toggleScreen()">Créer un compte</a></p>
+				</form>
+			</div>
+		</div>
+
+		<!-- Register Screen -->
+		<div id="registerScreen" class="screen">
+			<div class="form-wrapper">
+				<h1>CRÉER UN COMPTE</h1>
+				<p>Accès unique au porfolio</p>
+				
+				<form id="registerForm">
+					<div class="form-group">
+						<label>Nom d'utilisateur</label>
+						<input type="text" id="regUsername" required>
+					</div>
+					<div class="form-group">
+						<label>Email</label>
+						<input type="email" id="regEmail" required>
+					</div>
+					<div class="form-group">
+						<label>Mot de passe</label>
+						<input type="password" id="regPassword" required>
+					</div>
+					<button type="submit" class="btn-submit">CRÉER COMPTE</button>
+					<p class="toggle-auth">Déjà inscrit? <a href="#" onclick="toggleScreen()">Se connecter</a></p>
+				</form>
+			</div>
+		</div>
+
+		<!-- Dashboard Screen -->
+		<div id="dashboardScreen" class="screen">
+			<header class="admin-header">
+				<div class="header-content">
+					<h1>TABLEAU DE BORD</h1>
+					<button id="logoutBtn" class="btn-logout">DÉCONNEXION</button>
+				</div>
+			</header>
+
+			<main class="admin-main">
+				<section class="projects-section">
+					<div class="section-header">
+						<h2>Mes Projets</h2>
+						<button id="addProjectBtn" class="btn-add">+ AJOUTER PROJET</button>
+					</div>
+
+					<div id="projectsList" class="projects-list"></div>
+				</section>
+			</main>
+		</div>
+
+		<!-- Modal for Adding/Editing Projects -->
+		<div id="projectModal" class="modal">
+			<div class="modal-content">
+				<span class="close" onclick="closeProjectModal()">&times;</span>
+				<h2 id="modalTitle">Ajouter un Projet</h2>
+
+				<form id="projectForm">
+					<div class="form-group">
+						<label>Titre *</label>
+						<input type="text" id="projectTitle" required>
+					</div>
+
+					<div class="form-group">
+						<label>Description</label>
+						<textarea id="projectDescription" rows="4"></textarea>
+					</div>
+
+					<div class="form-group">
+						<label>Catégorie *</label>
+						<select id="projectCategory" required>
+							<option value="">Sélectionner une catégorie</option>
+							<option value="3d">3D</option>
+							<option value="music">Compositions Musicales</option>
+							<option value="sound">Sound Design</option>
+						</select>
+					</div>
+
+					<div class="form-group">
+						<label>Image</label>
+						<input type="file" id="projectImage" accept="image/*">
+						<p class="help-text">Formats acceptés: JPG, PNG, WebP</p>
+					</div>
+
+					<div class="form-group">
+						<label>Fichier Audio</label>
+						<input type="file" id="projectAudio" accept="audio/*">
+						<p class="help-text">Formats acceptés: MP3, WAV</p>
+					</div>
+
+					<div class="form-actions">
+						<button type="submit" class="btn-submit" id="submitProjectBtn">AJOUTER</button>
+						<button type="button" class="btn-cancel" onclick="closeProjectModal()">ANNULER</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<script src="admin.js"></script>
+</body>
+</html>
