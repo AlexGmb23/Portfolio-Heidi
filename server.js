@@ -4,6 +4,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const multer = require('multer');
 const path = require('path');
+const https = require('https');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 require('dotenv').config();
@@ -46,13 +47,89 @@ function initializeDatabase() {
 			userId INTEGER NOT NULL,
 			title TEXT NOT NULL,
 			description TEXT,
+			descriptionEn TEXT,
 			category TEXT NOT NULL,
 			imageUrl TEXT,
 			audioUrl TEXT,
 			createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
 			FOREIGN KEY(userId) REFERENCES users(id)
 		)
-	`);
+	`, () => {
+		db.run('ALTER TABLE projects ADD COLUMN descriptionEn TEXT', () => {
+			backfillProjectTranslations();
+		});
+	});
+}
+
+function httpsGetJson(url) {
+	return new Promise((resolve, reject) => {
+		https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
+			let body = '';
+			res.on('data', (chunk) => { body += chunk; });
+			res.on('end', () => {
+				try {
+					resolve(JSON.parse(body));
+				} catch (error) {
+					reject(error);
+				}
+			});
+		}).on('error', reject);
+	});
+}
+
+async function translateToEnglish(text) {
+	const trimmed = (text || '').trim();
+	if (!trimmed) {
+		return '';
+	}
+
+	try {
+		const googleUrl = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q='
+			+ encodeURIComponent(trimmed);
+		const data = await httpsGetJson(googleUrl);
+		const translated = Array.isArray(data?.[0])
+			? data[0].map((part) => part?.[0] || '').join('')
+			: '';
+		if (translated) {
+			return translated;
+		}
+	} catch (error) {
+		console.error('Google translation error:', error.message);
+	}
+
+	try {
+		const memoryUrl = 'https://api.mymemory.translated.net/get?q='
+			+ encodeURIComponent(trimmed)
+			+ '&langpair=fr|en';
+		const data = await httpsGetJson(memoryUrl);
+		return data.responseData?.translatedText || trimmed;
+	} catch (error) {
+		console.error('MyMemory translation error:', error.message);
+		return trimmed;
+	}
+}
+
+function backfillProjectTranslations() {
+	db.all(
+		`SELECT id, description FROM projects
+		 WHERE description IS NOT NULL AND TRIM(description) != ''
+		 AND (descriptionEn IS NULL OR TRIM(descriptionEn) = '')`,
+		[],
+		async (err, rows) => {
+			if (err || !rows?.length) {
+				return;
+			}
+
+			for (const row of rows) {
+				try {
+					const descriptionEn = await translateToEnglish(row.description);
+					db.run('UPDATE projects SET descriptionEn = ? WHERE id = ?', [descriptionEn, row.id]);
+				} catch (error) {
+					console.error('Backfill translation error:', error.message);
+				}
+			}
+		}
+	);
 }
 
 // Multer configuration for file uploads
@@ -167,7 +244,7 @@ app.get('/api/projects/user/:userId', verifyToken, (req, res) => {
 app.post('/api/projects', verifyToken, upload.fields([
 	{ name: 'image', maxCount: 1 },
 	{ name: 'audio', maxCount: 1 }
-]), (req, res) => {
+]), async (req, res) => {
 	const { title, description, category } = req.body;
 	const imageUrl = req.files?.image?.[0]?.filename;
 	const audioUrl = req.files?.audio?.[0]?.filename;
@@ -176,9 +253,16 @@ app.post('/api/projects', verifyToken, upload.fields([
 		return res.status(400).json({ error: 'Title and category are required' });
 	}
 
+	let descriptionEn = '';
+	try {
+		descriptionEn = await translateToEnglish(description);
+	} catch (error) {
+		console.error('Translation error:', error.message);
+	}
+
 	db.run(
-		'INSERT INTO projects (userId, title, description, category, imageUrl, audioUrl) VALUES (?, ?, ?, ?, ?, ?)',
-		[req.userId, title, description, category, imageUrl, audioUrl],
+		'INSERT INTO projects (userId, title, description, descriptionEn, category, imageUrl, audioUrl) VALUES (?, ?, ?, ?, ?, ?, ?)',
+		[req.userId, title, description, descriptionEn, category, imageUrl, audioUrl],
 		function(err) {
 			if (err) {
 				return res.status(500).json({ error: err.message });
@@ -186,7 +270,8 @@ app.post('/api/projects', verifyToken, upload.fields([
 			res.json({ 
 				id: this.lastID, 
 				title, 
-				description, 
+				description,
+				descriptionEn,
 				category, 
 				imageUrl, 
 				audioUrl 
@@ -199,11 +284,18 @@ app.post('/api/projects', verifyToken, upload.fields([
 app.put('/api/projects/:id', verifyToken, upload.fields([
 	{ name: 'image', maxCount: 1 },
 	{ name: 'audio', maxCount: 1 }
-]), (req, res) => {
+]), async (req, res) => {
 	const { id } = req.params;
 	const { title, description, category } = req.body;
 	const imageUrl = req.files?.image?.[0]?.filename;
 	const audioUrl = req.files?.audio?.[0]?.filename;
+
+	let descriptionEn = '';
+	try {
+		descriptionEn = await translateToEnglish(description);
+	} catch (error) {
+		console.error('Translation error:', error.message);
+	}
 
 	// Verify ownership
 	db.get('SELECT userId FROM projects WHERE id = ?', [id], (err, project) => {
@@ -211,8 +303,8 @@ app.put('/api/projects/:id', verifyToken, upload.fields([
 			return res.status(403).json({ error: 'Unauthorized' });
 		}
 
-		let query = 'UPDATE projects SET title = ?, description = ?, category = ?';
-		let params = [title, description, category];
+		let query = 'UPDATE projects SET title = ?, description = ?, descriptionEn = ?, category = ?';
+		let params = [title, description, descriptionEn, category];
 
 		if (imageUrl) {
 			query += ', imageUrl = ?';
@@ -230,7 +322,7 @@ app.put('/api/projects/:id', verifyToken, upload.fields([
 			if (err) {
 				return res.status(500).json({ error: err.message });
 			}
-			res.json({ id, title, description, category, imageUrl, audioUrl });
+			res.json({ id, title, description, descriptionEn, category, imageUrl, audioUrl });
 		});
 	});
 });

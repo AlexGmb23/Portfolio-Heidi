@@ -11,16 +11,23 @@
 		<div class="container nav">
 			<div class="brand">
 				<h1>HEIDI LEBOEUF</h1>
-				<p>3D | SOUND | COMPOSITION | JEU VIDÉO</p>
+				<p data-i18n="brand.tagline">3D | SOUND | COMPOSITION | JEU VIDÉO</p>
 			</div>
 			<nav>
 				<ul>
-					<li><a href="#about">À PROPOS</a></li>
-					<li><a href="#experiences">EXPÉRIENCES</a></li>
-					<li><a href="#projects">PROJETS</a></li>
+					<li><a href="#about" data-i18n="nav.about">À PROPOS</a></li>
+					<li><a href="#experiences" data-i18n="nav.experiences">EXPÉRIENCES</a></li>
+					<li><a href="#projects" data-i18n="nav.projects">PROJETS</a></li>
 				</ul>
 			</nav>
-			<a class="cta" href="#contact">ME CONTACTER</a>
+			<div class="nav-actions">
+				<a class="cta" href="#contact" data-i18n="nav.contact">ME CONTACTER</a>
+				<button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">
+					<span data-lang="fr">FR</span>
+					<span class="lang-sep">/</span>
+					<span data-lang="en">EN</span>
+				</button>
+			</div>
 		</div>
 	</header>
 
@@ -29,12 +36,12 @@
 		<div class="container hero">
 			<span class="hero-label">PORTFOLIO — 2026</span>
 			<h2>Sculpting worlds from light & resonance.</h2>
-			<p>
+			<p data-i18n="hero.text">
 				Une artiste autodidacte et polyvalente, explorant la frontière entre la 3D,
 				l'audio et le développement de jeux vidéos.
 			</p>
 			<a href="#projects" class="hero-cta">
-				<span>EXPLORER LE TRAVAIL</span>
+				<span data-i18n="hero.cta">EXPLORER LE TRAVAIL</span>
 				<span class="arrow">↓</span>
 			</a>
 		</div>
@@ -43,33 +50,33 @@
 	<!-- ABOUT SECTION -->
 	<section id="about" class="about-section">
 		<div class="container">
-			<span class="section-label">À PROPOS</span>
-			<h2>Je façonne des atmosphères où le visuel et le sonore ne font qu'un.</h2>
+			<span class="section-label" data-i18n="about.label">À PROPOS</span>
+			<h2 data-i18n="about.title">Je façonne des atmosphères où le visuel et le sonore ne font qu'un.</h2>
 			
 			<div class="about-content">
 				<div class="about-left">
-					<p>
+					<p data-i18n="about.p1">
 						Basée dans le Sud-Ouest, je conçois des mondes combinant des rendus 3D, 
 						des compositions originales et du design sonore.
 					</p>
-					<p>
+					<p data-i18n="about.p2">
 						Chacun de mes projets est réalisé avec passion et précision.
 					</p>
 				</div>
 				<div class="about-right">
-					<p class="section-label" style="margin-bottom: 32px;">PARCOURS</p>
+					<p class="section-label" style="margin-bottom: 32px;" data-i18n="about.path">PARCOURS</p>
 					<div class="stats-grid">
 						<article class="stat-card">
 							<div class="stat-number">3</div>
-							<p>JEUX VIDÉOS RÉALISÉS OU EN COURS DE RÉALISATION</p>
+							<p data-i18n="about.stat.games">JEUX VIDÉOS RÉALISÉS OU EN COURS DE RÉALISATION</p>
 						</article>
 						<article class="stat-card">
 							<div class="stat-number">50+</div>
-							<p>COMPOSITIONS</p>
+							<p data-i18n="about.stat.compos">COMPOSITIONS</p>
 						</article>
 						<article class="stat-card">
 							<div class="stat-number">4</div>
-							<p>PRIX</p>
+							<p data-i18n="about.stat.awards">PRIX</p>
 						</article>
 					</div>
 				</div>
@@ -80,9 +87,9 @@
 	<!-- EXPERIENCES SECTION -->
 	<section id="experiences" class="experiences-section">
 		<div class="container">
-			<span class="section-label">SÉLECTION</span>
-			<h2>Projets</h2>
-			<p class="experiences-desc">
+			<span class="section-label" data-i18n="projects.label">SÉLECTION</span>
+			<h2 data-i18n="projects.title">Projets</h2>
+			<p class="experiences-desc" data-i18n="projects.desc">
 				J'ai conçu du sound design à l'image, que ce soit en enregistrant, en mixant et en utilisant des
 				synthétiseurs. Je réalise des jeux vidéos de tout genre, multijoueurs, didacticiels, 3D et 2D sur
 				plusieurs thèmes différents, ainsi que pour mes musiques, j'explore plusieurs dizaines de styles
@@ -91,14 +98,14 @@
 
 			<div class="chips">
 				<button class="chip active" data-filter="3d">3D</button>
-				<button class="chip" data-filter="music">COMPOSITIONS MUSICALES</button>
+				<button class="chip" data-filter="music" data-i18n="projects.chip.music">COMPOSITIONS MUSICALES</button>
 				<button class="chip" data-filter="sound">SOUND DESIGN</button>
 			</div>
 
 			<!-- GLOBAL AUDIO PLAYER -->
 			<div class="global-player">
 				<div class="player-info">
-					<div class="player-title">Sélectionnez une musique ou un son</div>
+					<div class="player-title" data-i18n="projects.player">Sélectionnez une musique ou un son</div>
 					<div class="player-description"></div>
 				</div>
 				<audio id="globalAudio" controls>
@@ -188,25 +195,25 @@
 		<div class="container">
 			<div class="contact-grid">
 				<div class="left">
-					<h4>CONTACT</h4>
-					<p>Si mon profil vous intéresse, je suis heureuse d'échanger<br />sur de futures collaborations.</p>
+					<h4 data-i18n="contact.label">CONTACT</h4>
+					<p data-i18n-html="contact.text">Si mon profil vous intéresse, je suis heureuse d'échanger<br />sur de futures collaborations.</p>
 					<div class="infos">
 						heidileboeuf@gmail.com<br />
 						06 44 09 59 11
 					</div>
 				</div>
 				<div class="right">
-					<h5>Parlons</h5>
-					<span class="project">Démarrer un projet ↗</span>
+					<h5 data-i18n="contact.talk">Parlons</h5>
+					<span class="project" data-i18n="contact.start">Démarrer un projet ↗</span>
 					<div class="mail">
-						<input type="email" placeholder="Votre email" class="email-input">
-						<button class="send-btn">ENVOYER →</button>
+						<input type="email" placeholder="Votre email" class="email-input" data-i18n-placeholder="contact.email">
+						<button class="send-btn" data-i18n="contact.send">ENVOYER →</button>
 					</div>
 				</div>
 			</div>
 
 			<div class="credits">
-				<span>© 2026 HEIDI LEBOEUF — 3D | SOUND | COMPOSITION | JEU VIDÉO</span>
+				<span data-i18n="footer.credits">© 2026 HEIDI LEBOEUF — 3D | SOUND | COMPOSITION | JEU VIDÉO</span>
 			</div>
 		</div>
 	</footer>
